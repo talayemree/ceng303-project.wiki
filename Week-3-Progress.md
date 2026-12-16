@@ -1,6 +1,6 @@
 # Week 3 - CRUD, tests & release
 
-## Done so far
+## Done
 
 - **#19** `sis add / list / update / delete` work against postgres with libpqxx (PR #26)
   - every write runs in its own transaction
@@ -19,8 +19,11 @@
 - db tests only run when `PGDATABASE` contains "test", so they can never wipe the real `sis_db`
 - first CI run failed: the Docker image doesn't contain `tests/` but cmake tried to build them. Fixed with `-DSIS_BUILD_TESTS=OFF` in the Dockerfile. Good thing CI caught it, start.sh would have broken too.
 
-- `sis --version` still says 0.1.0, has to be bumped before the release
+- before the release I followed INSTALL.md and MANUAL.md from a clean clone with a fresh database, outputs and exit codes matched
 
-## Todo
+## Release
 
-- **#25** version 1.0.0, merge develop into main, tag v1.0, push the image again
+- **#25** version is 1.0.0 (PR #32), develop merged into main (PR #33), tag `v1.0`
+- image pushed again as `v1.0` and `latest`, pulled it back and `sis --version` prints 1.0.0
+
+All issues are closed.
